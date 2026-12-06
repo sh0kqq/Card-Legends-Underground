@@ -45,12 +45,16 @@ async def load():
     CARD_BY_ID.clear()
     for lst in BY_RAR:
         lst.clear()
+    rows = await db.all_("SELECT * FROM custom_cards")
+    imgs = {r["card_id"] for r in await db.all_("SELECT card_id FROM images")}
+    over = {r["id"] for r in rows}
     for c in _SEED:
-        CARD_BY_ID[c["id"]] = c
-        BY_RAR[c["rarity"]].append(c)
-    for r in await db.all_("SELECT * FROM custom_cards"):
+        if c["id"] not in over:
+            CARD_BY_ID[c["id"]] = c
+            BY_RAR[c["rarity"]].append(c)
+    for r in rows:
         c = dict(id=r["id"], name=r["nick"], kind=r["kind"], rarity=r["rarity"], power=r["power"],
-                 photo=r["photo"] or "", audio=r["audio"] or "", bio=r["bio"] or "",
+                 photo="db" if r["id"] in imgs else (r["photo"] or ""), audio=r["audio"] or "", bio=r["bio"] or "",
                  creator=r["creator_id"], custom=True)
         CARD_BY_ID[c["id"]] = c
         if r["active"]:
