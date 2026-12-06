@@ -1,9 +1,9 @@
 import hashlib
 import os
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "")
-ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
-DATABASE_URL = os.getenv("DATABASE_URL", "")          # есть -> Postgres, нет -> SQLite
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9210883484:AAGTENnzzN7ZLNXsGMMCqFbpOXmqsz7QeFw")
+ADMIN_ID = int(os.getenv("ADMIN_ID", "8231740312"))
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://neondb_owner:npg_MSnErvV28cQL@ep-hidden-night-bdkmdgth-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require")          # есть -> Postgres, нет -> SQLite
 DB_PATH = os.getenv("DB_PATH", "game.db")
 BASE_URL = (os.getenv("BASE_URL") or os.getenv("RENDER_EXTERNAL_URL") or "").rstrip("/")
 PORT = int(os.getenv("PORT", "8080"))
