@@ -1,88 +1,114 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Card Legends</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#06101c;--sea:#0d2238;--ice:#d6efff;--wave:#3fd0ff;--mut:#7f9bb4;--c:#9aa4b2}
+:root{--bg:#0a0616;--p:#1a1033;--vi:#8b5cf6;--aq:#22e0c8;--pk:#ff5fa2;--tx:#efeaff;--mu:#9387b8;--c:#9aa4b2}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font:600 15px Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ice);padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
-header{padding:14px 16px 10px;background:linear-gradient(#0a1b2e,var(--bg));border-bottom:2px solid var(--wave);position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:flex-end}
-.pwr{font:44px/1 Anton,Impact,sans-serif;color:#fff}.pwr small{display:block;font:600 12px Manrope;color:var(--mut)}
-.res{margin-left:auto;text-align:right;line-height:1.6}
-main{padding:16px}h2{font:26px Anton,Impact;margin:18px 0 10px;letter-spacing:.5px}
-button{font:800 15px Manrope;border:0;border-radius:12px;padding:13px 16px;background:var(--wave);color:#04202e;width:100%;margin-top:8px}
-button.g{background:var(--sea);color:var(--ice);border:1px solid #1d4666}button:disabled{opacity:.45}
-.row{display:flex;gap:10px}.row>*{flex:1}.box{background:var(--sea);border-radius:14px;padding:14px;margin-top:10px;border:1px solid #17384f}
+body{font:600 15px Manrope,system-ui,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1260 0,transparent 60%),radial-gradient(700px 400px at -10% 30%,#0f3b4a55 0,transparent 60%),var(--bg);color:var(--tx);min-height:100vh;padding-bottom:130px}
+h1,h2,.pwr{font-family:Unbounded,Impact,sans-serif}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;background:linear-gradient(#0a0616ee,#0a061600);position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+.logo{font:800 17px Unbounded;line-height:1}.logo i{color:var(--aq);font-style:normal}
+.chip{background:var(--p);border:1px solid #2e1d57;border-radius:14px;padding:7px 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.hd{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+main{padding:6px 16px}h2{font-size:19px;margin:20px 0 12px}
+.hero{border-radius:22px;padding:18px;background:linear-gradient(135deg,#3b1a8a,#12365a 70%,#0d4a50);border:1px solid #4a2d9a;position:relative;overflow:hidden}
+.pwr{font-size:48px;line-height:1}.pwr small{display:block;font:600 12px Manrope;color:#c8bdf0;margin-bottom:4px}
+button{font:800 15px Manrope;border:0;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,var(--aq),#4ad8ff);color:#052a2a;width:100%;margin-top:10px}
+button.g{background:var(--p);color:var(--tx);border:1px solid #2e1d57}button.v{background:linear-gradient(135deg,var(--vi),var(--pk));color:#fff}button:disabled{opacity:.4}
+.row{display:flex;gap:10px}.row>*{flex:1}.box{background:var(--p);border:1px solid #2e1d57;border-radius:18px;padding:14px;margin-top:12px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#081726;border-top:1px solid #17384f;padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:12px 0;font-size:22px;color:var(--mut)}nav a.on{color:var(--wave);box-shadow:inset 0 3px var(--wave)}
-.card{position:relative;aspect-ratio:5/7;border-radius:12px;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 55%,#000),#0a1626 75%);border:2px solid var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
-.card .art{position:absolute;inset:0 0 28% 0;display:grid;place-items:center;font-size:44px}.card img{width:100%;height:100%;object-fit:cover}
-.card .pw{position:absolute;top:6px;left:8px;font:30px/1 Anton,Impact;color:#fff;text-shadow:0 2px 6px #000;z-index:2}
-.card .nm{position:absolute;bottom:0;left:0;right:0;padding:6px 4px;text-align:center;font-weight:800;font-size:12px;background:#000a;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .lv,.card .sr{position:absolute;right:6px;font-size:10px;font-style:normal;z-index:2;background:#000b;padding:2px 5px;border-radius:6px}.lv{top:6px}.sr{top:24px;color:#ffc83d}
-.fr{position:absolute;inset:0;z-index:3;background-size:100% 100%;pointer-events:none}
+nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:100;display:flex;padding:6px;border-radius:28px;background:#150c2bdd;border:1px solid #3a2570;backdrop-filter:blur(16px);box-shadow:0 10px 40px #000a}
+nav a{flex:1;text-align:center;padding:9px 0 7px;border-radius:22px;font-size:11px;color:var(--mu)}nav a b{display:block;font-size:20px;margin-bottom:2px}nav a.on{background:#2a1a55;color:var(--aq)}
+.card{position:relative;isolation:isolate;aspect-ratio:5/7;border-radius:14px;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 50%,#000),#120a26 78%);border:2px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 35%,transparent)}
+.art{position:absolute;inset:0 0 26% 0;display:grid;place-items:center;font-size:42px}.card img{width:100%;height:100%;object-fit:cover}
+.pw{position:absolute;top:6px;left:8px;font:800 22px Unbounded;color:#fff;text-shadow:0 2px 8px #000}
+.nm{position:absolute;bottom:0;left:0;right:0;padding:7px 4px;text-align:center;font-weight:800;font-size:12px;background:#000b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv,.sr{position:absolute;right:6px;font-size:10px;font-style:normal;background:#000b;padding:2px 6px;border-radius:7px}.lv{top:6px}.sr{top:24px;color:#ffc83d}
+.fr{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
 .r0 .fr{background-image:var(--f0)}.r1 .fr{background-image:var(--f1)}.r2 .fr{background-image:var(--f2)}.r3 .fr{background-image:var(--f3)}.r4 .fr{background-image:var(--f4)}
-.mine{outline:3px solid var(--wave)}.off{filter:grayscale(1) brightness(.5)}
-#ov{position:fixed;inset:0;background:#030a12ee;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-#ov .card{width:min(62vw,280px)}#ov .card.back{background:repeating-linear-gradient(45deg,#0d2238,#0d2238 10px,#12304d 10px,#12304d 20px);border-color:var(--wave);display:grid;place-items:center;font:80px Anton;color:var(--wave)}
-.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotateY(90deg);opacity:0}}
-.tag{margin:14px 0 0;font:22px Anton,Impact;color:var(--c)}.t{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#fff;color:#04202e;padding:10px 16px;border-radius:20px;z-index:30;display:none}
+.mine{outline:3px solid var(--aq)}.ov{position:fixed;inset:0;background:#07030fee;z-index:90;display:none;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px 24px;overflow:auto}
+.ov .card{width:min(58vw,250px)}.back{display:grid;place-items:center;font:800 70px Unbounded;color:var(--aq);background:repeating-linear-gradient(45deg,#1a1033,#1a1033 10px,#241547 10px,#241547 20px)!important}
+.tag{margin:14px 0 6px;font:800 18px Unbounded;color:var(--c)}.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotateY(90deg);opacity:0}}
+.t{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:#fff;color:#1a1033;padding:10px 16px;border-radius:20px;z-index:200;display:none}
+input,select,textarea{width:100%;background:#0f0822;color:var(--tx);border:1px solid #3a2570;border-radius:12px;padding:12px;font:600 15px Manrope;margin-top:8px}
+.bar{display:flex;justify-content:space-between;width:100%;font:800 15px Unbounded;margin:6px 0}.vs{display:flex;gap:14px;margin:12px 0}.vs .card{width:34vw;max-width:150px}
+.hand{display:flex;gap:8px;width:100%;margin-top:auto}.hand .card{flex:1;min-width:0}.used{opacity:.25;pointer-events:none}.win{outline:3px solid var(--aq)}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
 </style></head><body>
-<header><div class="pwr"><small>Сила колоды</small><span id="pw">0</span></div><div class="res" id="res"></div></header>
+<header><div class="logo">CARD<i>◆</i><br>LEGENDS</div><div class="hd" id="hd"></div></header>
 <main id="m"></main>
-<nav id="nav"><a data-t="home">🏠</a><a data-t="cards">🗂</a><a data-t="fight">⚔️</a><a data-t="shop">⭐</a></nav>
-<div id="ov"></div><div class="t" id="toast"></div>
+<nav id="nav"><a data-t="home"><b>🎲</b>Крутить</a><a data-t="cards"><b>🗂</b>Склад</a><a data-t="fight"><b>⚔️</b>Бой</a><a data-t="top"><b>🏆</b>Топ</a><a data-t="more"><b>⋯</b>Ещё</a></nav>
+<div class="ov" id="ov"></div><div class="t" id="toast"></div>
 <script>
-const tg=Telegram.WebApp;tg.ready();tg.expand();tg.setHeaderColor('#0a1b2e');tg.setBackgroundColor('#06101c');
-const $=s=>document.querySelector(s),RC=['#9aa4b2','#4aa3ff','#a35bff','#ffc83d','#ff4d5e'],RN=['Верхушка','Мелководье','Глубина','Бездна','Дно айсберга'];
+const tg=Telegram.WebApp;tg.ready();tg.expand();tg.setHeaderColor('#0a0616');tg.setBackgroundColor('#0a0616');
+const $=s=>document.querySelector(s),RC=['#a8b0c0','#4aa3ff','#a35bff','#ffc83d','#ff4d5e'],RN=['Верхушка','Мелководье','Глубина','Бездна','Дно айсберга'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const api=(p,b={})=>fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json','X-Init':tg.initData},body:JSON.stringify(b)}).then(r=>r.json());
-let S,tab='home',kind='all',last='';
-/* Скин: если лежит static/skin/frameN.png, он рисуется поверх карты */
+let S,tab='home',kind='all',last='',TOP=[],ws,V=Date.now();
 [0,1,2,3,4].forEach(r=>{const i=new Image();i.onload=()=>document.documentElement.style.setProperty('--f'+r,`url(/static/skin/frame${r}.png)`);i.src=`/static/skin/frame${r}.png`});
-const card=(c,x='')=>`<div class="card r${c.rarity} ${x}" style="--c:${RC[c.rarity]}"><div class="art">${c.photo?`<img src="/photo/${c.id}" loading="lazy">`:c.kind=='artist'?'🎤':'🎧'}</div><b class="pw">${c.p}</b><div class="nm">${esc(c.name)}</div>${c.level>1?`<em class="lv">ур.${c.level}</em>`:''}${c.serial?`<em class="sr">#${c.serial}/${c.supply}</em>`:''}<div class="fr"></div></div>`;
+const card=(c,x='')=>`<div class="card r${c.rarity} ${x}" style="--c:${RC[c.rarity]}"><div class="art">${c.photo?`<img src="/photo/${c.id}?v=${V}" loading="lazy">`:c.kind=='artist'?'🎤':'🎧'}</div><b class="pw">${c.p}</b><div class="nm">${esc(c.name)}</div>${c.level>1?`<em class="lv">ур.${c.level}</em>`:''}${c.serial?`<em class="sr">#${c.serial}/${c.supply}</em>`:''}<div class="fr"></div></div>`;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)};
 const fmt=s=>s>=3600?Math.floor(s/3600)+'ч '+Math.floor(s%3600/60)+'м':Math.max(1,Math.ceil(s/60))+'м';
+const close=()=>{$('#ov').style.display='none'};
+/* ---- музыка: генеративный луп в духе lo-fi, без файлов ---- */
+let ac,tm,mus=localStorage.mus!='0';
+function music(on){clearInterval(tm);if(!on)return;ac=ac||new AudioContext();ac.resume();let s=0;const ch=[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]],f=n=>440*2**((n-69)/12);
+ const o=(fr,d,ty,g,t=0)=>{const x=ac.createOscillator(),y=ac.createGain();x.type=ty;x.frequency.value=fr;y.gain.setValueAtTime(g,ac.currentTime+t);y.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);x.connect(y).connect(ac.destination);x.start(ac.currentTime+t);x.stop(ac.currentTime+t+d)};
+ tm=setInterval(()=>{const c=ch[Math.floor(s/16)%4];if(s%16==0)c.forEach(n=>o(f(n),3.4,'sine',.035));if(s%4==0)o(55,.3,'sine',.25);if(s%2==1)o(8000,.03,'square',.012);if(s%8==6)o(f(c[s%3]+12),.5,'triangle',.05);s++},240)}
+document.addEventListener('pointerdown',()=>{if(mus&&!tm)music(true)},{once:true});
+/* ---- данные ---- */
 async function load(){S=await api('state');draw()}
 function draw(){
- $('#pw').textContent=S.power;$('#res').innerHTML=`🪙 ${S.coins} &nbsp; ✨ ${S.dust}<br>⚡ ${S.energy}/${S.max_energy} &nbsp; 🏆 ${S.rating}`;
+ $('#hd').innerHTML=`<span class="chip">🪙 ${S.coins}</span><span class="chip">✨ ${S.dust}</span><span class="chip">⚡ ${S.energy}/${S.max_energy}</span>`;
  document.querySelectorAll('nav a').forEach(a=>a.className=a.dataset.t==tab?'on':'');
  const by=Object.fromEntries(S.cards.map(c=>[c.id,c]));let h='';
- if(tab=='home'){
-  h=`<h2>Колода</h2><div class="grid">${S.deck.map(i=>card(by[i])).join('')}</div>
-  <div class="box">Пар артист+битмейкер: <b>${S.pairs}</b> → +15% к силе за каждую. Карт собрано: ${S.cards.length}/${S.total}</div>
-  <button onclick="free()" ${S.free_in?'disabled':''}>${S.free_in?'Бесплатный пак через '+fmt(S.free_in):'🎁 Открыть бесплатный пак'}</button>
-  <button class="g" onclick="buy()">📦 Базовый пак — ${S.basic} 🪙</button>
-  ${S.daily?'':'<button class="g" onclick="daily()">📅 Ежедневный бонус</button>'}`}
- if(tab=='cards'){
-  const l=S.cards.filter(c=>kind=='all'||c.kind==kind).sort((a,b)=>b.p-a.p);
-  h=`<div class="row">${[['all','Все'],['artist','🎤'],['producer','🎧']].map(([k,t])=>`<button class="${kind==k?'':'g'}" onclick="kind='${k}';draw()">${t}</button>`).join('')}</div><h2>Коллекция</h2>
+ if(tab=='home')h=`<div class="hero"><div class="pwr"><small>Сила колоды</small>${S.power}</div><div style="margin-top:8px;color:#c8bdf0">Пар артист+битмейкер: ${S.pairs} · карт ${S.cards.length}/${S.total}</div></div>
+  <h2>Моя колода</h2><div class="grid">${S.deck.map(i=>card(by[i])).join('')}</div>
+  <button onclick="free()" ${S.free_in?'disabled':''}>${S.free_in?'Бесплатный пак через '+fmt(S.free_in):'🎁 Бесплатный пак'}</button>
+  <button class="v" onclick="buy()">📦 Пак — ${S.basic} 🪙</button>${S.daily?'':'<button class="g" onclick="daily()">📅 Ежедневный бонус · серия '+S.streak+'</button>'}`;
+ if(tab=='cards'){const l=S.cards.filter(c=>kind=='all'||c.kind==kind).sort((a,b)=>b.p-a.p);
+  h=`<div class="row">${[['all','Все'],['artist','🎤 Артисты'],['producer','🎧 Биты']].map(([k,t])=>`<button class="${kind==k?'':'g'}" onclick="kind='${k}';draw()">${t}</button>`).join('')}</div><h2>Склад</h2>
   <div class="grid">${l.map(c=>`<div onclick="detail('${c.id}')">${card(c,S.deck.includes(c.id)?'mine':'')}</div>`).join('')||'<div class="box">Пока пусто — открой пак</div>'}</div>`}
- if(tab=='fight'){
-  h=`<h2>Битва</h2><div class="box">Энергия: ${S.energy}/${S.max_energy}. Одна битва стоит 1 ⚡. Твоя сила: <b>${S.power}</b></div>
-  <button onclick="fight('pvp')">🎧 Битва битов с игроком</button><button class="g" onclick="fight('pve')">🌊 Погружение, этап ${S.stage+1}</button>
-  ${last?`<div class="box">${last}</div>`:''}`}
- if(tab=='shop'){
-  h=`<h2>Магазин</h2>`+Object.entries(S.stars).map(([k,[p,t]])=>`<button class="g" onclick="pay('${k}')">${t} — ${p} ⭐</button>`).join('')+
-  `<div class="box">Оплата в Telegram Stars. Паки откроются сразу, карты появятся в коллекции.</div>`}
+ if(tab=='fight')h=`<h2>Бой</h2><div class="box">Твоя сила: <b>${S.power}</b> · рейтинг 🏆 ${S.rating}<br><span style="color:var(--mu)">Онлайн-битва: 5 раундов, в каждом выбираешь карту. Смена жанра (артист→бит) даёт +10%.</span></div>
+  <button class="v" onclick="online()">🌐 Онлайн-битва (живой соперник)</button><button class="g" onclick="fight()">🌊 Погружение · этап ${S.stage+1} (1⚡)</button>${last?`<div class="box">${last}</div>`:''}`;
+ if(tab=='top')h=`<h2>Топ игроков</h2>`+(TOP.map((t,i)=>`<div class="box row" style="align-items:center"><b style="flex:0 0 30px">${i+1}</b><span>${esc(t.n)}</span><b style="text-align:right">🏆 ${t.r}</b></div>`).join('')||'<div class="box">Загрузка…</div>');
+ if(tab=='more')h=`<h2>Магазин ⭐</h2>`+Object.entries(S.stars).map(([k,[p,t]])=>`<button class="g" onclick="pay('${k}')">${t} — ${p} ⭐</button>`).join('')+
+  `<h2>Настройки</h2><button class="g" onclick="mus=!mus;localStorage.mus=mus?1:0;music(mus);draw()">${mus?'🔊 Музыка включена':'🔇 Музыка выключена'}</button>${S.admin?'<button class="v" onclick="admin()">🛠 Админ-панель</button>':''}`;
  $('#m').innerHTML=h}
-function show(list,i=0){
- const o=$('#ov');o.style.display='flex';if(i>=list.length){o.style.display='none';return load()}
- const c=list[i];o.innerHTML=`<div class="card back" onclick="rev()" id="cd">?</div><div class="tag" style="--c:#7f9bb4">Нажми, чтобы открыть (${i+1}/${list.length})</div>`;
- window.rev=()=>{o.innerHTML=`<div class="pop">${card(c)}</div><div class="tag" style="--c:${RC[c.rarity]}">${RN[c.rarity]}${c.new?' · новая!':' · дубль'}</div><button style="max-width:260px" onclick="show(window._l,${i+1})">Дальше</button>`;tg.HapticFeedback?.impactOccurred(c.rarity>2?'heavy':'light')};window._l=list}
-async function free(){const r=await api('free');r.err?toast(r.err):show(r.reveal)}
-async function buy(){const r=await api('buy');r.err?toast(r.err):show(r.reveal)}
-async function daily(){const r=await api('daily');toast(r.err||r.msg);load()}
-async function fight(mode){const r=await api('fight',{mode});if(r.err)return toast(r.err);
- last=(r.win?'🏆 Победа':'💀 Поражение')+` · ${r.mine} vs ${r.enemy}${r.opp?' ('+esc(r.opp)+')':''}<br>+${r.coins} 🪙${r.rating?' · рейтинг '+(r.rating>0?'+':'')+r.rating:''}`;
- tg.HapticFeedback?.notificationOccurred(r.win?'success':'error');load()}
+function show(list,i=0){const o=$('#ov');o.style.display='flex';if(i>=list.length){close();return load()}const c=list[i];
+ o.innerHTML=`<div style="margin:auto;text-align:center"><div class="card back" onclick="rev()" style="margin:auto">?</div><div class="tag" style="--c:#9387b8">Нажми, чтобы открыть · ${i+1}/${list.length}</div></div>`;
+ window.rev=()=>{o.innerHTML=`<div style="margin:auto;text-align:center"><div class="pop" style="display:flex;justify-content:center">${card(c)}</div><div class="tag" style="--c:${RC[c.rarity]}">${RN[c.rarity]} · ${c.new?'новая!':'дубль'}</div><button style="max-width:260px" onclick="show(window._l,${i+1})">Дальше</button></div>`;tg.HapticFeedback?.impactOccurred(c.rarity>2?'heavy':'light')};window._l=list}
+const free=async()=>{const r=await api('free');r.err?toast(r.err):show(r.reveal)},buy=async()=>{const r=await api('buy');r.err?toast(r.err):show(r.reveal)};
+const daily=async()=>{const r=await api('daily');toast(r.err||r.msg);load()};
+async function fight(){const r=await api('fight',{mode:'pve'});if(r.err)return toast(r.err);last=(r.win?'🏆 Победа':'💀 Поражение')+` · ${r.mine} vs ${r.enemy}<br>+${r.coins} 🪙`;tg.HapticFeedback?.notificationOccurred(r.win?'success':'error');load()}
 async function pay(key){const r=await api('invoice',{key});if(r.err)return toast(r.err);tg.openInvoice(r.link,s=>{if(s=='paid'){toast('Оплачено! 💛');load()}})}
-function detail(id){const c=S.cards.find(x=>x.id==id),o=$('#ov'),cost=[20,50,150,400,1000][c.rarity]*c.level;
- o.style.display='flex';o.innerHTML=`${card(c)}<div class="tag" style="--c:${RC[c.rarity]}">${RN[c.rarity]}</div><p style="color:#7f9bb4;margin:8px 0;text-align:center">${esc(c.bio||'')}</p>
- <button style="max-width:260px" ${c.level>=10?'disabled':''} onclick="up('${id}')">⬆️ Прокачать за ${cost} ✨</button><button class="g" style="max-width:260px" onclick="$('#ov').style.display='none'">Закрыть</button>`}
-async function up(id){const r=await api('upgrade',{id});toast(r.msg);$('#ov').style.display='none';load()}
-document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{tab=a.dataset.t;draw()});load();
+function detail(id){const c=S.cards.find(x=>x.id==id),o=$('#ov'),cost=[20,50,150,400,1000][c.rarity]*c.level;o.style.display='flex';
+ o.innerHTML=`<div style="margin:auto;text-align:center"><div style="display:flex;justify-content:center">${card(c)}</div><div class="tag" style="--c:${RC[c.rarity]}">${RN[c.rarity]}</div><p style="color:var(--mu)">${esc(c.bio||'')}</p><button style="max-width:260px" ${c.level>=10?'disabled':''} onclick="up('${id}')">⬆️ Прокачать · ${cost} ✨</button><button class="g" style="max-width:260px" onclick="close()">Закрыть</button></div>`}
+async function up(id){const r=await api('upgrade',{id});toast(r.msg);close();load()}
+/* ---- онлайн-битва ---- */
+function online(){const o=$('#ov');o.style.display='flex';o.innerHTML='<div style="margin:auto;text-align:center"><div class="tag" style="--c:#22e0c8">Ищем соперника…</div></div>';
+ ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/ws?i='+encodeURIComponent(tg.initData));let deck=[],used=new Set(),sc=[0,0],opp='';
+ const hand=()=>`<div class="hand">${deck.map((c,i)=>`<div class="${used.has(i)?'used':''}" onclick="pick(${i})" style="flex:1">${card(c)}</div>`).join('')}</div>`;
+ window.pick=i=>{if(used.has(i)||window.lock)return;window.lock=1;ws.send(JSON.stringify({t:'pick',i}));tg.HapticFeedback?.impactOccurred('medium')};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.t=='err'){toast(m.m);close()}
+  if(m.t=='start'){deck=m.deck;opp=m.opp;used=new Set();sc=[0,0]}
+  if(m.t=='round'){window.lock=0;o.innerHTML=`<div class="bar"><span>Ты ${sc[0]}</span><span>раунд ${m.n}</span><span>${sc[1]} ${esc(opp)}</span></div><div class="tag" style="--c:#22e0c8">Выбери карту</div>${hand()}`}
+  if(m.t=='res'){used.add(m.i);sc=[m.s1,m.s2];o.innerHTML=`<div class="bar"><span>Ты ${m.s1}</span><span>${m.win?'🏆 раунд твой':'💀 раунд соперника'}</span><span>${m.s2} ${esc(opp)}</span></div><div class="vs"><div class="pop ${m.win?'win':''}">${card(m.me)}<div class="tag" style="text-align:center">${m.v1}</div></div><div class="pop ${m.win?'':'win'}">${card(m.op)}<div class="tag" style="text-align:center">${m.v2}</div></div></div>${hand()}`}
+  if(m.t=='end'){tg.HapticFeedback?.notificationOccurred(m.win?'success':'error');o.innerHTML=`<div style="margin:auto;text-align:center"><div class="tag" style="--c:${m.win?'#22e0c8':'#ff5fa2'};font-size:28px">${m.win?'ПОБЕДА':'ПОРАЖЕНИЕ'}</div><p>${sc[0]} : ${sc[1]}<br>+${m.coins} 🪙 · рейтинг ${m.rating>0?'+':''}${m.rating}</p><button style="max-width:260px" onclick="close();load()">Готово</button></div>`}};
+ ws.onclose=()=>{}}
+/* ---- админ-панель: редактор карт прямо в Telegram ---- */
+async function admin(){const [s,c]=await Promise.all([api('adm_stats'),api('adm_cards')]),o=$('#ov');o.style.display='flex';
+ o.innerHTML=`<div style="width:100%"><h2>🛠 Админ-панель</h2><div class="box">Игроков: <b>${s.users}</b> · покупок: <b>${s.buys}</b> · ⭐ ${s.stars} · онлайн в битве: ${s.online}</div><button class="v" onclick="edit()">+ Новая карта</button><h2>Карты (нажми, чтобы изменить)</h2><div class="grid">${c.cards.map(x=>`<div onclick='edit(${JSON.stringify(x).replace(/'/g,"&#39;")})' style="${x.active?'':'opacity:.4'}">${card(x)}</div>`).join('')}</div><button class="g" onclick="close()">Закрыть</button></div>`}
+function edit(c={}){const o=$('#ov');o.innerHTML=`<div style="width:100%"><h2>${c.id?'Карта':'Новая карта'}</h2>
+ <input id="en" placeholder="Имя" value="${esc(c.name||'')}"><select id="ek"><option value="artist" ${c.kind=='artist'?'selected':''}>🎤 Артист</option><option value="producer" ${c.kind=='producer'?'selected':''}>🎧 Битмейкер</option></select>
+ <select id="er">${RN.map((n,i)=>`<option value="${i}" ${c.rarity==i?'selected':''}>${n}</option>`).join('')}</select><input id="ep" type="number" placeholder="Сила" value="${c.p||''}"><textarea id="eb" rows="2" placeholder="Описание">${esc(c.bio||'')}</textarea>
+ <input id="ef" type="file" accept="image/*"><select id="ea"><option value="1">Показывать в паках</option><option value="0" ${c.active===false?'selected':''}>Скрыть</option></select>
+ <button onclick="saveCard('${c.id||''}')">Сохранить</button><button class="g" onclick="admin()">Назад</button></div>`}
+async function saveCard(id){const f=$('#ef').files[0];let photo='';if(f){photo=await new Promise(r=>{const i=new Image();i.onload=()=>{const k=document.createElement('canvas');k.width=480;k.height=672;const x=k.getContext('2d'),s=Math.max(480/i.width,672/i.height);x.drawImage(i,(480-i.width*s)/2,(672-i.height*s)/2,i.width*s,i.height*s);r(k.toDataURL('image/jpeg',.82))};i.src=URL.createObjectURL(f)})}
+ const r=await api('adm_save',{id,name:$('#en').value,kind:$('#ek').value,rarity:+$('#er').value,power:+$('#ep').value,bio:$('#eb').value,active:$('#ea').value=='1',photo});toast(r.err||'Сохранено');V=Date.now();await load();admin()}
+document.querySelectorAll('nav a').forEach(a=>a.onclick=async()=>{tab=a.dataset.t;if(tab=='top'){draw();TOP=(await api('top')).top}draw()});
+load();
 </script></body></html>
